@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Классификатор обращений e-commerce — демо для заказчика</title><style>
+body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; margin: 0; background: #f5f6f8; color: #1c1e21; }
+.cover { background: linear-gradient(135deg, #0f2a43, #1d5f8f); color: #fff; padding: 48px 40px; border-radius: 16px; margin: 24px; }
+.cover h1 { margin: 0 0 8px; font-size: 30px; }
+.cover p { margin: 0; opacity: .85; font-size: 15px; }
+.cover .badges { margin-top: 14px; font-size: 13px; }
+.cover .badges span { background: rgba(255,255,255,.15); border-radius: 20px; padding: 4px 12px; margin-right: 8px; }
+.step { background: #fff; border-radius: 12px; margin: 24px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,.08); break-inside: avoid; }
+.step h2 { margin: 0 0 4px; font-size: 19px; }
+.step .desc { color: #4a4f57; font-size: 14px; margin: 0 0 14px; line-height: 1.5; }
+.step img { width: 100%; border: 1px solid #dfe3e8; border-radius: 8px; }
+.pagebreak { page-break-before: always; }
+
+@media print {
+  .step img { max-height: 118mm !important; width: auto !important; max-width: 100%;
+              display: block; margin: 0 auto; }
+  .step { break-inside: avoid; }
+}
+</style></head><body>
+<div class="cover">
+  <h1>Классификатор обращений e-commerce — демо для заказчика</h1>
+  <p>Streamlit-приложение · LLM-классификация с fallback на правила · 4 роли (клиент, оператор, руководитель, админ) · SLA и эскалации · 55 тестов</p>
+  <div class="badges"><span>11 демо-сценариев</span><span>4 роли</span>
+  <span>LLM + правила</span><span>SLA 6 ч</span><span>55 тестов</span></div>
+</div>
+
+<div class="step">
+  <h2>1. Клиент — форма подачи обращения</h2>
+  <p class="desc">Клиент описывает проблему свободным текстом, указывает имя и email. Текст обрабатывается ИИ с fallback на правила (если LLM недоступен).</p>
+  <img src="screenshots/01_client_form.png" alt="Клиент — форма подачи обращения"/>
+</div>
+<div class="step">
+  <h2>2. Клиент — обращение принято</h2>
+  <p class="desc">ИИ классифицирует обращение: категория, приоритет, резюме, следующий шаг, уверенность. Клиенту показываются его текст и номер тикета (T-…).</p>
+  <img src="screenshots/02_client_accepted.png" alt="Клиент — обращение принято"/>
+</div>
+<div class="step">
+  <h2>3. Клиент — вежливый отказ на спам</h2>
+  <p class="desc">Спам и офтопик автоматически отклоняются с вежливым ответом, не засоряя очередь.</p>
+  <img src="screenshots/03_client_polite_denial.png" alt="Клиент — вежливый отказ на спам"/>
+</div>
+<div class="step">
+  <h2>4. Оператор — очередь</h2>
+  <p class="desc">Очередь ранжируется по приоритету; критичность подсвечена фоном, статусы — цветом. Пометки: эскалация, проверка, дубль, отказ. Колонка «Канал» показывает, откуда пришёл тикет. Автообновление каждые 5 секунд.</p>
+  <img src="screenshots/04_operator_queue.png" alt="Оператор — очередь"/>
+</div>
+<div class="step">
+  <h2>5. Оператор — карточка тикета</h2>
+  <p class="desc">Карточка: статус, приоритет, категория (бейдж ИИ/Правила), канал поступления, уверенность, текст, резюме, рекомендация оператору, данные клиента. Кнопки «Взять в работу» и «Закрыть».</p>
+  <img src="screenshots/05_operator_card.png" alt="Оператор — карточка тикета"/>
+</div>
+<div class="step">
+  <h2>6. Оператор — дубли и история</h2>
+  <p class="desc">Повторные обращения клиента привязываются к исходному тикету как дубли. Ниже — история клиента по всем обращениям (M6).</p>
+  <img src="screenshots/06_operator_duplicates.png" alt="Оператор — дубли и история"/>
+</div>
+<div class="step">
+  <h2>7. Оператор — эскалация по SLA</h2>
+  <p class="desc">Тикет, взятый в работу дольше срока SLA (6 ч), возвращается в очередь с максимальным приоритетом и пометкой «эскалирован».</p>
+  <img src="screenshots/07_operator_escalated.png" alt="Оператор — эскалация по SLA"/>
+</div>
+<div class="step">
+  <h2>8. Оператор — закрытие тикета</h2>
+  <p class="desc">Оператор вносит решение и закрывает тикет: фиксируются кто, когда и причина; статус меняется на «решена», тикет остаётся в истории очереди.</p>
+  <img src="screenshots/10_operator_close.png" alt="Оператор — закрытие тикета"/>
+</div>
+<div class="step">
+  <h2>9. Оператор — командная работа</h2>
+  <p class="desc">Очередь по статусам: за каждым тикетом закреплён ответственный оператор (А, Б, В) — видны «в работе» и закрытые тикеты всей команды.</p>
+  <img src="screenshots/11_operator_team.png" alt="Оператор — командная работа"/>
+</div>
+<div class="step">
+  <h2>10. Руководитель — дашборд</h2>
+  <p class="desc">Аналитика: всего/в очереди/в работе/закрыто, эскалации, отказы, дубли, среднее время закрытия, распределение по категориям и приоритетам, нагрузка операторов, текущая очередь с подсветкой.</p>
+  <img src="screenshots/08_manager_dashboard.png" alt="Руководитель — дашборд"/>
+</div>
+<div class="step">
+  <h2>11. Админ — пакетная загрузка</h2>
+  <p class="desc">Загрузка CSV (message, client_name, client_email): каждый тикет проходит классификацию, очередь пересчитывается. Плюс сброс и экспорт очереди.</p>
+  <img src="screenshots/09_admin_upload.png" alt="Админ — пакетная загрузка"/>
+</div>
+</body></html>
