@@ -93,13 +93,13 @@ streamlit run app.py
 > [!TIP]
 > Ключ Google Gemini не обязателен: без него сервис работает на встроенном классификаторе правил и полностью функционален. С ключом качество классификации заметно выше.
 
-Демо-набор для показа заказчику:
+Демо-данные для показа заказчику:
 
 ```bash
-python scripts/seed_demo.py                   # наполнение очереди (15 реалистичных тикетов)
-python scripts/capture_demo.py --run-app --seed   # автосъёмка скриншотов
-python scripts/build_demo.py                  # gallery.html + demo.pdf + demo_grid.pdf
+python scripts/seed_demo.py   # наполнение очереди (15 реалистичных тикетов)
 ```
+
+Готовый демо-набор уже включён в репозиторий: скриншоты, PDF-презентации и HTML-галерея — в `docs/demo/`.
 
 ## 🎭 Роли и сценарии
 
@@ -272,8 +272,6 @@ project-klassifikator-run1/
 │   └── config.py           # настройки (SLA, пороги, категории)
 ├── scripts/                # утилиты
 │   ├── seed_demo.py        # демо-данные (15 тикетов, 4 канала)
-│   ├── capture_demo.py     # автосъёмка скриншотов
-│   ├── build_demo.py       # gallery.html + demo.pdf + demo_grid.pdf
 │   ├── metrics.py          # KPI на эталоне
 │   └── generate_etalon.py, debug_misses.py
 ├── tests/                  # 55 тестов: unit + E2E + критичные + PII-аудит
@@ -292,7 +290,6 @@ project-klassifikator-run1/
 | Резервный контур | Готовые модули классификации на правилах |
 | Хранилище | JSON-файлы (data/store.json) |
 | Тесты | pytest — 55 автотестов |
-| Демо-съёмка | Playwright + Pillow |
 | Каналы | Форма, email, чат, CSV |
 
 ## ✅ Тесты
